@@ -8,7 +8,7 @@ o botão da Frédy e o passo a passo em vídeo.
 
 ## Chamada
 
-`POST https://clonarfredy.vercel.app/api/portal` com JSON:
+`POST https://clonar.teteatete.com.br/api/portal` com JSON:
 
 ```json
 {
@@ -32,11 +32,11 @@ o botão da Frédy e o passo a passo em vídeo.
 ```
 
 - **Marca:** `"brand": "fredy"` (padrão, se não mandar) ou `"brand": "duda"`. Pedido da Duda devolve o link
-  `/duda/cadastro?pre=...` e a conta é criada no parceiro da Duda (`HELENA_PARTNER_TOKEN_DUDA` na Vercel;
+  `/duda/cadastro?pre=...` e a conta é criada no parceiro da Duda (`HELENA_PARTNER_TOKEN_DUDA` no Worker;
   sem ele, o cadastro da Duda vai para a fila da equipe em `/duda` → Clientes). O link de uma marca não abre
   na página da outra. Os planos são os mesmos nas duas (`padrao`, `teste`, `plug-and-play`).
 - A chave também pode ir no header `X-Integracao` em vez de `secret`. Ela fica na
-  variável `PRE_SIGNUP_SECRET` da Vercel; combinar o valor com a equipe Frédy.
+  variável `PRE_SIGNUP_SECRET` do Worker (Cloudflare); combinar o valor com a equipe Frédy.
 - Só `plan` é obrigatório: é o `id` de um plano em `templates/planos.json` (`padrao`, `teste` e
   `plug-and-play`). Tudo o mais é opcional e só preenche a tela; o cliente pode corrigir.
 - Plano com `soPreCadastro: true` (o `plug-and-play`) só abre por este link: `/cadastro?plano=` não serve.
@@ -69,7 +69,7 @@ Quando o cliente que já tem conta paga um adicional, a página de pagamento cha
 ## Resposta
 
 ```json
-{ "ok": true, "id": "k3Jf9...", "brand": "fredy", "url": "https://clonarfredy.vercel.app/cadastro?pre=k3Jf9...", "expiresAt": "2026-11-03T12:00:00.000Z", "plan": "padrao", "maxUsers": 3 }
+{ "ok": true, "id": "k3Jf9...", "brand": "fredy", "url": "https://clonar.teteatete.com.br/cadastro?pre=k3Jf9...", "expiresAt": "2026-11-03T12:00:00.000Z", "plan": "padrao", "maxUsers": 3 }
 ```
 
 Mande o cliente para `url` (redirecionamento ou botão "Continuar o cadastro"). O link vale
@@ -90,7 +90,7 @@ pagamento no Asaas → `/api/pago` confere → `preSignup` → cliente vai para 
 ## Teste rápido (curl)
 
 ```bash
-curl -X POST https://clonarfredy.vercel.app/api/portal \
+curl -X POST https://clonar.teteatete.com.br/api/portal \
   -H "Content-Type: application/json" \
   -d '{"action":"preSignup","secret":"<PRE_SIGNUP_SECRET>","data":{"plan":"teste","owner":{"name":"Teste","email":"teste@exemplo.com"},"usersCount":2,"order":{"id":"TESTE-1","product":"Plano Teste"}}}'
 ```

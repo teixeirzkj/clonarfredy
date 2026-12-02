@@ -23,7 +23,7 @@ Quando algo for resolvido, risque aqui (ou peça para o Claude atualizar).
 - [x] Tela Clientes → "Contas da Helena": criar acesso ao portal para contas existentes (um por um ou todas).
 - [x] **Eric**: combinar como a página dele chama a API (docs/INTEGRACAO-PAGAMENTO.md), gerar `PRE_SIGNUP_SECRET` na Vercel e passar por canal seguro; mapear produtos → `plan`. **(01/11: feito)**
 - [x] **Vídeos**: gravar e colocar o link em cada passo de `templates/guia.json` (campo `video`); também `<chatbot>.video.txt` nos chatbots.
-- [x] **Atalho na Frédy**: colocar `https://clonarfredy.vercel.app/portal` como atalho nas contas dos clientes (ou domínio próprio, se quiserem; aí definir `PUBLIC_URL`). **(01/11: feito)**
+- [x] **Atalho na Frédy**: colocar `https://clonar.teteatete.com.br/portal` como atalho nas contas dos clientes (ou domínio próprio, se quiserem; aí definir `PUBLIC_URL`). **(01/11: feito)**
 - [x] **Ativar para todos**: em Clientes → Contas da Helena, "Criar acesso para todas sem acesso" e mandar e-mail + senha para cada dono (as senhas só aparecem na hora). **(01/11: não: o acesso ao portal é criado quando a pessoa compra o pacote)**
 - [x] Portal: ordem e textos dos passos (`templates/guia.json`) podem ser reorganizados quando os vídeos existirem. **(01/11: feito)**
 
