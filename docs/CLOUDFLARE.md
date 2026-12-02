@@ -2,7 +2,8 @@
 
 Desde 2026-12-01 a página também roda na Cloudflare, porque o deploy da Vercel foi desativado por limite do plano.
 
-- URL: https://clonarfredy.leadsteteatete.workers.dev
+- URL principal: https://clonar.teteatete.com.br (Custom Domain; secret `PUBLIC_URL` aponta para ela, usada nos links do portal/cadastro)
+- Também respondem: https://clonarfredy.leadsteteatete.workers.dev e o domínio *.fredygo.com.br
 - Worker: `clonarfredy` (conta `f3e7245919cc3a39981902f7c9d31007`)
 
 ## Como funciona
