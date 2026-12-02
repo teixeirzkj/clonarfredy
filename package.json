@@ -6,7 +6,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "node scripts/dev.js"
+    "dev": "node scripts/dev.js",
+    "cf:templates": "node cloudflare/build-templates.mjs",
+    "cf:dev": "node cloudflare/build-templates.mjs && wrangler dev",
+    "cf:deploy": "node cloudflare/build-templates.mjs && wrangler deploy"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0"
